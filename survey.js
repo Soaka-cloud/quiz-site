@@ -162,7 +162,7 @@ export async function postAnswers(endpoint, payload, client = 'web', timeoutMs =
   }
 
   if (!response.ok) {
-    throw new Error(`Сервер ответил ${response.status}`);
+    throw new Error(`Сервер ответил ${response.status}. Ответ не сохранён — пришли скриншот ошибки.`);
   }
 
   let text;
@@ -176,7 +176,7 @@ export async function postAnswers(endpoint, payload, client = 'web', timeoutMs =
   try {
     data = JSON.parse(text);
   } catch {
-    data = { ok: false, error: 'ответ сервера не JSON' };
+    data = { ok: false, error: `Приёмник вернул не JSON (${response.status}). Ответ не сохранён — пришли скриншот или попробуй ещё раз.` };
   }
   if (data.ok === false) {
     throw new Error(data.error || 'сервер сообщил об ошибке');
