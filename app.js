@@ -10,7 +10,7 @@ import {
   renderQuestion,
   renderTextQuestion,
   submitUrl,
-} from './survey.js?v=12';
+} from './survey.js?v=13';
 
 const answers = {};
 const state = { submitted: false, submitting: false };
