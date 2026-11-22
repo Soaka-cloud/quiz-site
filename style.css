@@ -368,23 +368,11 @@ body::after {
 }
 
 .answer-option[data-kind="checkbox"]::before {
-  border-radius: 4px;
-}
-
-.answer-option[data-kind="checkbox"][data-selected="true"]::before {
-  box-shadow: none;
+  display: none;
 }
 
 .answer-option[data-kind="checkbox"][data-selected="true"]::after {
-  content: '';
-  position: absolute;
-  width: 8px;
-  height: 4px;
-  border-left: 2px solid var(--color-panel);
-  border-bottom: 2px solid var(--color-panel);
-  transform: rotate(-45deg) translate(1px, -1px);
-  background: none;
-  border-radius: 0;
+  display: none;
 }
 
 .answer-chips {
@@ -435,11 +423,19 @@ body::after {
   font: inherit;
   font-size: 13px;
   cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
-.date-add:hover {
+.date-add:hover:not(:disabled) {
   background: var(--color-gold);
   color: #10131a;
+}
+
+.date-add:disabled {
+  border-color: var(--color-line-soft);
+  color: var(--color-dim);
+  opacity: 0.6;
+  cursor: default;
 }
 
 .date-chosen {

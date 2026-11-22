@@ -10,7 +10,7 @@ import {
   renderQuestion,
   renderTextQuestion,
   submitUrl,
-} from './survey.js?v=11';
+} from './survey.js?v=12';
 
 const answers = {};
 const state = { submitted: false, submitting: false };
@@ -113,6 +113,15 @@ function commitChoice(questionId, optionIndex, checked) {
   } else {
     delete answers[questionId];
   }
+}
+
+function paintDateAdd(scope) {
+  const input = scope.querySelector('.date-input');
+  const button = scope.querySelector('.date-add');
+  if (!input || !button) {
+    return;
+  }
+  button.disabled = input.value.trim() === '';
 }
 
 function paintDates(scope) {
@@ -225,6 +234,7 @@ questionList.addEventListener('click', (event) => {
     addDate(input.value);
     paintDates(scope);
     input.value = '';
+    paintDateAdd(scope);
     return;
   }
 
@@ -275,12 +285,17 @@ questionList.addEventListener('keydown', (event) => {
     addDate(event.target.value);
     paintDates(scope);
     event.target.value = '';
+    paintDateAdd(scope);
   }
 });
 
 questionList.addEventListener('input', (event) => {
+  if (event.target.matches('.date-input')) {
+    paintDateAdd(event.target.closest('.survey-question'));
+    return;
+  }
   const input = event.target.closest('.answer-input');
-  if (!input || state.submitted || input.classList.contains('date-input')) {
+  if (!input || state.submitted) {
     return;
   }
   const questionId = input.closest('.survey-question').dataset.questionId;

@@ -57,7 +57,7 @@ export function renderDatesQuestion(question) {
   <div class="answer-chips date-presets">${presets}</div>
   <div class="date-custom">
     <input type="text" class="answer-input date-input" placeholder="${question.placeholder || ''}" aria-label="Своя дата">
-    <button type="button" class="date-add">Добавить</button>
+    <button type="button" class="date-add" disabled>Добавить</button>
   </div>
   <div class="date-chosen" aria-live="polite"></div>
 </fieldset>`;
