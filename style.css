@@ -129,7 +129,61 @@ body::after {
   text-align: center;
   padding: 6px 0 22px;
   border-bottom: 1px solid var(--color-line);
-  margin-bottom: 22px;
+  margin-bottom: 18px;
+}
+
+.how-it-works {
+  margin: 0 0 22px;
+  padding: 16px 18px 18px;
+  border: 1px dashed rgba(198, 166, 100, 0.22);
+  border-radius: var(--radius-item);
+  background: rgba(198, 166, 100, 0.04);
+}
+
+.how-it-works__title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.how-it-works__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.how-it-works__item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-dim);
+}
+
+.how-it-works__step {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line);
+  background: var(--color-gold-soft);
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--color-gold);
+}
+
+.how-it-works__text {
+  flex: 1;
 }
 
 .survey-seal {

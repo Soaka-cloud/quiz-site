@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <main class="survey" data-state="questions">
@@ -35,8 +35,26 @@
       <header class="survey-header">
         <div class="survey-seal" aria-hidden="true">М</div>
         <h1 class="survey-title">Приглашение<br><em>на встречу</em></h1>
-        <p class="survey-lead">Составь меню вечера: даты, кухня, формат. Бронировать буду я — тебе останется только прийти.</p>
+        <p class="survey-lead">Пять коротких вопросов вместо переписки на три дня: когда тебе удобно, что хочется поесть и как ты доберёшься. Дальше выбираю место и всё бронирую сам — тебе останется прийти.</p>
       </header>
+
+      <section class="how-it-works" aria-labelledby="how-it-works-title">
+        <h2 class="how-it-works__title" id="how-it-works-title">Как это работает</h2>
+        <ol class="how-it-works__list">
+          <li class="how-it-works__item">
+            <span class="how-it-works__step" aria-hidden="true">1</span>
+            <span class="how-it-works__text">Отвечаешь на пять блоков — это минута. Готовые варианты или своё.</span>
+          </li>
+          <li class="how-it-works__item">
+            <span class="how-it-works__step" aria-hidden="true">2</span>
+            <span class="how-it-works__text">Ответ уходит мне в таблицу — вижу его сразу, ничего пересылать не нужно.</span>
+          </li>
+          <li class="how-it-works__item">
+            <span class="how-it-works__step" aria-hidden="true">3</span>
+            <span class="how-it-works__text">Я подбираю место под твои ответы и бронирую. Присылаю адрес, время и что взять с собой.</span>
+          </li>
+        </ol>
+      </section>
 
       <div class="progress" hidden>
         <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="1">
@@ -58,7 +76,7 @@
     </div>
   </main>
 
-  <script src="config.js?v=9"></script>
-  <script type="module" src="app.js?v=9"></script>
+  <script src="config.js?v=10"></script>
+  <script type="module" src="app.js?v=10"></script>
 </body>
 </html>
