@@ -21,6 +21,18 @@
   scrollbar-width: thin;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -294,6 +306,11 @@ body::after {
 .answer-input::placeholder {
   color: var(--color-dim);
   opacity: 1;
+}
+
+.answer-input--wide {
+  min-height: 104px;
+  line-height: 1.5;
 }
 
 .answer-option[data-kind="checkbox"]::before {

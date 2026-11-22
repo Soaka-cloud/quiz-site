@@ -64,11 +64,14 @@ export function renderDatesQuestion(question) {
 }
 
 export function renderTextQuestion(question) {
-  const required = question.required !== false;
+  const required = question.required === false ? 'false' : 'true';
+  const hint = question.hint ? `<p class="question-hint">${question.hint}</p>` : '';
 
   return `<fieldset class="survey-question" data-question-id="${question.id}" data-answered="false">
   <legend class="question-text">${question.text}</legend>
-  <textarea class="answer-input" rows="3" aria-label="${question.text}" placeholder="${question.placeholder || ''}" data-required="${required}"></textarea>
+  ${hint}
+  <label class="visually-hidden" for="input-${question.id}">${question.text}</label>
+  <textarea id="input-${question.id}" class="answer-input answer-input--wide" rows="3" placeholder="${question.placeholder || ''}" data-required="${required}"></textarea>
 </fieldset>`;
 }
 

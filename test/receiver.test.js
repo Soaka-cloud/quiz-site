@@ -63,11 +63,11 @@ test('R2: шапка из двух строк — блоки над колонк
   assert.deepEqual(rows[0], [
     'Когда пришло', 'С кодировкой всё ок', 'Клиент',
     'ДАТЫ', 'ДАТЫ', '', '',
-    'КУХНЯ', 'ФОРМАТ', 'СВОИ ВАРИАНТЫ',
+    'КУХНЯ', 'ФОРМАТ', 'ДОБЕРЁТСЯ', 'СВОЯ ИДЕЯ',
   ]);
   assert.deepEqual(rows[1], [
     'Время (UTC)', 'utf8 / preserved', 'web / smoke',
-    'Дата 1', 'Дата 2', 'Дата 3', 'Дата 4', 'Кухни', 'Формат', 'Комментарий',
+    'Дата 1', 'Дата 2', 'Дата 3', 'Дата 4', 'Кухни', 'Формат', 'Сама / заехать', 'Что хочется',
   ]);
 });
 
@@ -102,14 +102,16 @@ test('R4: русские коды и комментарий пишутся бе�
       { id: 'dates', question: 'Даты', answer: 'Суббота' },
       { id: 'cuisine', question: 'Кухня', answer: 'азия, роллы' },
       { id: 'format', question: 'Формат', answer: 'дома вдвоём' },
-      { id: 'custom', question: 'Свои варианты', answer: 'Суши-бар у дома' },
+      { id: 'transfer', question: 'Как ты доберёшься', answer: 'заехать' },
+      { id: 'custom', question: 'Своя идея', answer: 'Суши-бар у дома' },
     ],
   }));
 
   const row = rows.at(-1);
   assert.equal(row[7], 'азия, роллы');
   assert.equal(row[8], 'дома вдвоём');
-  assert.equal(row[9], 'Суши-бар у дома');
+  assert.equal(row[9], 'заехать');
+  assert.equal(row[10], 'Суши-бар у дома');
   assert.equal(JSON.parse(result).ok, true);
 });
 
@@ -127,6 +129,6 @@ test('R5: пустой необязательный комментарий не 
   }));
 
   const row = rows.at(-1);
-  assert.equal(row.length, 10);
-  assert.equal(row[9], '');
+  assert.equal(row.length, 11);
+  assert.equal(row[10], '');
 });

@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-const QUESTION_COUNT = 4;
+const QUESTION_COUNT = 5;
 const FAKE_ENDPOINT = 'https://script.google.com/macros/s/FAKE_DEPLOYMENT_ID/exec';
 const WEB_REQUEST = `${FAKE_ENDPOINT}?client=web`;
-const CONFIG_STUB = `window.SURVEY_CONFIG = { endpoint: '${FAKE_ENDPOINT}' };`;
+const CONFIG_STUB = `window.__FAKE_ENDPOINT = '${FAKE_ENDPOINT}'; window.SURVEY_CONFIG = { endpoint: window.__FAKE_ENDPOINT };`;
 
 test.beforeEach(async ({ page }) => {
   await page.route(/\/config\.js(\?.*)?$/, (route) =>
@@ -25,6 +25,7 @@ async function answerEverything(page) {
   await pickDate(page, 'Суббота');
   await question(page, 'cuisine').locator('.answer-chip', { hasText: /^Азия$/ }).click();
   await question(page, 'format').locator('.answer-option', { hasText: /^Ресторан/ }).click();
+  await question(page, 'transfer').locator('.answer-option', { hasText: /^Приеду сама/ }).click();
 }
 
 test('E1: приглашение открывается, все четыре раздела на месте', async ({ page }) => {
@@ -34,7 +35,8 @@ test('E1: приглашение открывается, все четыре р�
   await expect(question(page, 'dates').locator('.question-text')).toHaveText('Даты');
   await expect(question(page, 'cuisine').locator('.question-text')).toHaveText('Кухня');
   await expect(question(page, 'format').locator('.question-text')).toHaveText('Формат');
-  await expect(question(page, 'custom').locator('.question-text')).toHaveText('Свои варианты');
+  await expect(question(page, 'transfer').locator('.question-text')).toHaveText('Как ты доберёшься');
+  await expect(question(page, 'custom').locator('.question-text')).toHaveText('Своя идея');
 
   await expect(page.locator('.submit-button')).toHaveText('Подписать приглашение');
 });
@@ -113,6 +115,9 @@ test('E6: кнопка заперта, пока не заполнены обяз
   await expect(submit).toBeDisabled();
 
   await question(page, 'format').locator('.answer-option', { hasText: /^Кофейня/ }).click();
+  await expect(submit).toBeDisabled();
+
+  await question(page, 'transfer').locator('.answer-option', { hasText: /^Заезжай за мной/ }).click();
   await expect(submit).toBeEnabled();
 });
 
@@ -140,12 +145,13 @@ test('E4: в приёмник уходят коды, своя дата и сво
   const payload = JSON.parse(request.postData());
 
   expect(payload.survey).toBe('invitation');
-  expect(payload.answers.map((item) => item.id)).toEqual(['dates', 'cuisine', 'format', 'custom']);
+  expect(payload.answers.map((item) => item.id)).toEqual(['dates', 'cuisine', 'format', 'transfer', 'custom']);
   expect(payload.answers[0].answer).toContain('Суббота');
   expect(payload.answers[0].answer).toContain('5 декабря');
   expect(payload.answers[1].answer).toBe('азия');
   expect(payload.answers[2].answer).toBe('ресторан');
-  expect(payload.answers[3].answer).toBe('Суши-бар у дома');
+  expect(payload.answers[3].answer).toBe('сама');
+  expect(payload.answers[4].answer).toBe('Суши-бар у дома');
 });
 
 test('E4b: необязательный раздел не блокирует отправку и не попадает в payload', async ({ page }) => {
@@ -157,7 +163,7 @@ test('E4b: необязательный раздел не блокирует о�
   ]);
 
   const payload = JSON.parse(request.postData());
-  expect(payload.answers.map((item) => item.id)).toEqual(['dates', 'cuisine', 'format']);
+  expect(payload.answers.map((item) => item.id)).toEqual(['dates', 'cuisine', 'format', 'transfer']);
 });
 
 test('E5: при ошибке сервера приглашение не «принято», показано сообщение', async ({ page }) => {

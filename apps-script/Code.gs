@@ -84,8 +84,8 @@ function ensureHeader(sheet) {
   var header = BASIC_HEADER.slice();
   var subheader = ['Время (UTC)', 'utf8 / preserved', 'web / smoke'];
 
-  header.push('ДАТЫ', 'ДАТЫ', '', '', 'КУХНЯ', 'ФОРМАТ', 'СВОИ ВАРИАНТЫ');
-  subheader.push('Дата 1', 'Дата 2', 'Дата 3', 'Дата 4', 'Кухни', 'Формат', 'Комментарий');
+  header.push('ДАТЫ', 'ДАТЫ', '', '', 'КУХНЯ', 'ФОРМАТ', 'ДОБЕРЁТСЯ', 'СВОЯ ИДЕЯ');
+  subheader.push('Дата 1', 'Дата 2', 'Дата 3', 'Дата 4', 'Кухни', 'Формат', 'Сама / заехать', 'Что хочется');
 
   sheet.appendRow(header);
   sheet.appendRow(subheader);
@@ -98,6 +98,7 @@ function appendAnswers(sheet, payload, client) {
   var dates = [];
   var format = '';
   var cuisine = '';
+  var transfer = '';
   var comment = '';
 
   payload.answers.forEach(function (item) {
@@ -112,6 +113,8 @@ function appendAnswers(sheet, payload, client) {
       cuisine = item.answer;
     } else if (item.id === 'format') {
       format = item.answer;
+    } else if (item.id === 'transfer') {
+      transfer = item.answer;
     } else if (item.id === 'custom') {
       comment = item.answer;
     }
@@ -129,6 +132,7 @@ function appendAnswers(sheet, payload, client) {
 
   row.push(cuisine);
   row.push(format);
+  row.push(transfer);
   row.push(comment);
 
   sheet.appendRow(row);

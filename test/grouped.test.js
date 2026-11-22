@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { buildPayload, renderDatesQuestion, renderGroupedQuestion, allOptions } from '../survey.js';
+import { buildPayload, renderDatesQuestion, renderGroupedQuestion, renderTextQuestion, allOptions } from '../survey.js';
 
 const grouped = {
   id: 'cuisine',
@@ -52,4 +52,26 @@ test('U20: раздел дат рендерится с полем ввода и 
   assert.equal(html.includes('date-add'), true);
   assert.equal(html.includes('Суббота'), true);
   assert.equal(html.includes('placeholder="Своя дата"'), true);
+});
+
+test('U21: радиовопрос способа добраться отдаёт выбранный код', () => {
+  const transfer = {
+    id: 'transfer',
+    type: 'radio',
+    text: 'Как ты доберёшься',
+    options: [
+      { label: 'Приеду сама', value: 'сама' },
+      { label: 'Заезжай за мной', value: 'заехать' },
+    ],
+  };
+  const payload = buildPayload({ transfer: 1 }, [transfer], new Date());
+  assert.equal(payload.answers[0].answer, 'заехать');
+});
+
+test('U22: у свободного поля есть подпись-label, подсказка и опциональность', () => {
+  const html = renderTextQuestion({ id: 'custom', type: 'text', text: 'Своя идея', hint: 'необязательно', placeholder: 'что угодно' });
+  assert.equal(html.includes('for="input-custom"'), true, 'нет label для поля');
+  assert.equal(html.includes('id="input-custom"'), true, 'нет id у поля');
+  assert.equal(html.includes('question-hint'), true, 'подсказка не рендерится');
+  assert.equal(html.includes('data-required="true"'), true, 'по умолчанию поле обязательное');
 });
