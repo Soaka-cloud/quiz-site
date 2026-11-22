@@ -7,10 +7,27 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Приглашение на одну встречу</title>
+  <meta name="description" content="Составь меню вечера: даты, кухня, формат. Бронировать буду я — тебе останется только прийти.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Приглашение">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://soaka-cloud.github.io/quiz-site/">
+  <meta property="og:title" content="Приглашение на одну встречу">
+  <meta property="og:description" content="Составь меню вечера: даты, кухня, формат. Бронировать буду я — тебе останется только прийти.">
+  <meta property="og:image" content="https://soaka-cloud.github.io/quiz-site/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Тёмная карточка с золотым заголовком: приглашение на одну встречу">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Приглашение на одну встречу">
+  <meta name="twitter:description" content="Составь меню вечера: даты, кухня, формат. Бронировать буду я — тебе останется только прийти.">
+  <meta name="twitter:image" content="https://soaka-cloud.github.io/quiz-site/og.jpg">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <main class="survey" data-state="questions">
@@ -30,7 +47,8 @@
 
       <form class="question-list" novalidate></form>
 
-      <button type="button" class="submit-button" disabled>Подписать приглашение</button>
+      <button type="button" class="submit-button" disabled aria-describedby="submit-hint">Подписать приглашение</button>
+      <p class="submit-hint" id="submit-hint">Осталось ответить на все разделы — тогда кнопка станет активной</p>
       <p class="submit-error" role="alert" hidden></p>
       <p class="survey-note">Выбор уходит мне — пришлю адрес и время</p>
 
@@ -41,7 +59,7 @@
     </div>
   </main>
 
-  <script src="config.js?v=5"></script>
-  <script type="module" src="app.js?v=5"></script>
+  <script src="config.js?v=6"></script>
+  <script type="module" src="app.js?v=6"></script>
 </body>
 </html>

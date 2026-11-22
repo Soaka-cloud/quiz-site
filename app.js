@@ -20,6 +20,7 @@ const questionList = document.querySelector('.question-list');
 const progressBar = document.querySelector('.progress-bar');
 const progressValue = document.querySelector('.progress-bar__value');
 const submitButton = document.querySelector('.submit-button');
+const submitHint = document.querySelector('.submit-hint');
 const submitError = document.querySelector('.submit-error');
 const thankYouScreen = document.querySelector('.thank-you-screen');
 
@@ -54,6 +55,20 @@ function paintQuestionState(questionId) {
   }
 }
 
+function paintSubmitHint() {
+  if (!submitHint) {
+    return;
+  }
+  const left = requiredLeft();
+  submitHint.hidden = left === 0;
+  if (left === 0) {
+    return;
+  }
+  submitHint.textContent = left === 1
+    ? 'Остался один раздел — и кнопка оживёт'
+    : `Осталось разделов: ${left}`;
+}
+
 function paintProgress() {
   const answered = questions.filter(isAnswered).length;
   progressBar.setAttribute('aria-valuenow', String(answered));
@@ -62,6 +77,7 @@ function paintProgress() {
   if (!state.submitting) {
     applyButtonState(submitButton, idleState(requiredLeft() > 0));
   }
+  paintSubmitHint();
 }
 
 function paintChoice(node) {
@@ -159,6 +175,9 @@ function showThankYou() {
   thankYouScreen.hidden = false;
   questionList.querySelectorAll('.survey-question').forEach((node) => node.remove());
   submitButton.hidden = true;
+  if (submitHint) {
+    submitHint.hidden = true;
+  }
 }
 
 function showSubmitError(error) {
